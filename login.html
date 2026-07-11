@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Login - KSP Crime Intelligence Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#264191",
+                        "outline-variant": "#444651",
+                        "outline": "#8f909d",
+                        "surface-dim": "#031427",
+                        "on-secondary": "#233148",
+                        "on-primary": "#05297a",
+                        "on-primary-container": "#90a8ff",
+                        "primary-fixed": "#dce1ff",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#d3e4fe",
+                        "surface-container-lowest": "#000f21",
+                        "on-surface-variant": "#c5c5d3",
+                        "on-secondary-fixed": "#0d1c32",
+                        "tertiary-container": "#00455f",
+                        "surface-container-highest": "#26364a",
+                        "primary": "#b6c4ff",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#213145",
+                        "surface-bright": "#2a3a4f",
+                        "on-surface": "#d3e4fe",
+                        "secondary": "#b9c7e4",
+                        "surface-variant": "#26364a",
+                        "on-tertiary": "#00354a",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "background": "#031427",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-fixed": "#00164e",
+                        "surface-container-high": "#1b2b3f",
+                        "surface-container": "#102034",
+                        "tertiary": "#7bd0ff",
+                        "on-tertiary-container": "#2eb7f2",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#0b1c30",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#abb9d6",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#b6c4ff",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "secondary-container": "#3c4962",
+                        "surface": "#031427",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-background": "#d3e4fe",
+                        "inverse-primary": "#4059aa",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "20px",
+                        "unit": "4px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "mono-data": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .glass-panel {
+            background: rgba(3, 20, 39, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.4);
+        }
+        .bg-gradient-internal {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden bg-background">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40 mix-blend-luminosity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWlJ_tYiR9pGuVwfszU4xWOevmMS6_S74E3psXl3POoMfdhTxGk8mZ3SF8xfVGLG3anVyOe5zoa0LoqTwW5_Wwk_xngmuMk-QqXsQCRbGEJ5Z0S9iWGuAZT06dupWftvlHPKJFqVcYUdP7jejHJAHYon4QgXa2ABjQ6VdK03njMung09PENg4mom_FbilSSeVyaPzz3dvYqdWRW9Kum2ooevewohbP_SBuo7RgdTmeUFCFvVqhWSzvxQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background z-10"></div>
+</div>
+<main class="relative z-20 flex flex-col items-center justify-center w-full max-w-md px-container-padding py-stack-lg">
+<div class="mb-stack-lg flex flex-col items-center">
+<img alt="KSP Intelligence Logo" class="w-24 h-24 mb-stack-md rounded-full border-2 border-primary/30 shadow-[0_0_30px_rgba(182,196,255,0.15)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ZmRnTESNV4avE7lNiqtGXB8j82XKIG8frsxH61ylH7mJiAP7-1dqYVtqugtkktepeE3iJ9SLhFfsChBtQr80rYlle-yGHuhdw_djZB60H4GeG1eMa38cjotByR4nGafUtGci55tNbq84a6ukvpwIxBnmaNxIOO1wwpO0-EHV2joO5iY_ECu2MOANDqMaYo4WxYHm_iOdjhYjVW4r11MkFdDeGVzLt1q1SMYKQR_wt18YUrD5ml_Yig"/>
+<h1 class="font-headline-lg text-headline-lg text-on-surface text-center tracking-tight">KSP Intelligence</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 text-center uppercase tracking-widest opacity-80">Crime Intelligence Assistant</p>
+</div>
+<div class="glass-panel bg-gradient-internal rounded-xl w-full p-8 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<form class="space-y-stack-md">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="username">Network ID</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">badge</span>
+<input class="w-full bg-surface-container-highest/50 border border-outline-variant/30 rounded focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-mono-data text-mono-data py-2 pl-10 pr-3 transition-colors" id="username" name="username" placeholder="Enter operative ID" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="password">Access Code</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">lock</span>
+<input class="w-full bg-surface-container-highest/50 border border-outline-variant/30 rounded focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-mono-data text-mono-data py-2 pl-10 pr-3 transition-colors" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<label class="flex items-center space-x-2 cursor-pointer group">
+<input class="form-checkbox bg-surface-container border-outline-variant/50 rounded text-primary focus:ring-primary focus:ring-offset-background group-hover:border-primary/50 transition-colors" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Credentials</span>
+</label>
+<a class="font-body-md text-body-md text-primary hover:text-primary-fixed transition-colors" href="#">Recover Access</a>
+</div>
+<button class="w-full mt-stack-md bg-primary-container text-on-primary-container font-title-md text-title-md py-3 px-4 rounded hover:bg-primary hover:text-on-primary transition-all duration-300 flex justify-center items-center space-x-2 group relative overflow-hidden" type="button">
+<span class="relative z-10">Secure Login</span>
+<span class="material-symbols-outlined relative z-10 group-hover:translate-x-1 transition-transform">login</span>
+<div class="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+</form>
+</div>
+<div class="mt-stack-lg text-center space-y-2">
+<p class="font-label-caps text-label-caps text-error tracking-widest flex items-center justify-center space-x-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>Authorized Personnel Only</span>
+</p>
+<p class="font-body-md text-body-md text-outline text-xs">
+                © 2024 KSP Intelligence Network. All access logged and monitored.
+            </p>
+</div>
+</main>
+</body></html>

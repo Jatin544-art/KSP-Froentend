@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - KSP Intelligence Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#d3e4fe",
+                      "primary": "#b6c4ff",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "inverse-primary": "#4059aa",
+                      "tertiary-container": "#00455f",
+                      "primary-fixed": "#dce1ff",
+                      "surface-container-low": "#0b1c30",
+                      "background": "#031427",
+                      "surface-container-high": "#1b2b3f",
+                      "on-tertiary-container": "#2eb7f2",
+                      "on-secondary-fixed": "#0d1c32",
+                      "on-tertiary-fixed": "#001e2c",
+                      "surface-tint": "#b6c4ff",
+                      "surface-variant": "#26364a",
+                      "secondary": "#b9c7e4",
+                      "error": "#ffb4ab",
+                      "on-primary-fixed": "#00164e",
+                      "surface-dim": "#031427",
+                      "secondary-container": "#3c4962",
+                      "on-surface": "#d3e4fe",
+                      "on-primary-fixed-variant": "#264191",
+                      "on-primary-container": "#90a8ff",
+                      "on-surface-variant": "#c5c5d3",
+                      "tertiary-fixed": "#c4e7ff",
+                      "primary-fixed-dim": "#b6c4ff",
+                      "on-secondary-container": "#abb9d6",
+                      "primary-container": "#1e3a8a",
+                      "surface-container-lowest": "#000f21",
+                      "outline": "#8f909d",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-highest": "#26364a",
+                      "on-primary": "#05297a",
+                      "surface-container": "#102034",
+                      "surface": "#031427",
+                      "on-error": "#690005",
+                      "secondary-fixed": "#d6e3ff",
+                      "error-container": "#93000a",
+                      "outline-variant": "#444651",
+                      "on-tertiary": "#00354a",
+                      "on-secondary": "#233148",
+                      "tertiary": "#7bd0ff",
+                      "on-secondary-fixed-variant": "#39475f",
+                      "surface-bright": "#2a3a4f",
+                      "on-background": "#d3e4fe",
+                      "tertiary-fixed-dim": "#7bd0ff",
+                      "secondary-fixed-dim": "#b9c7e4",
+                      "inverse-on-surface": "#213145"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "stack-sm": "8px",
+                      "container-padding": "24px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "mono-data": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "mono-data": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "30px",
+                              {
+                                      "lineHeight": "38px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(11, 28, 48, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #b6c4ff;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #1e3a8a;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        
+        /* Custom scrollbar for deep navy background */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031427; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #26364a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3c4962; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary selection:text-on-primary antialiased flex overflow-hidden">
+<!-- Top Navigation Area (Mobile Only / Responsive structural helper) -->
+<header class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center h-16 px-6 gap-4 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Crime Intelligence Assistant</span>
+</div>
+<button class="text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Shared Component: SideNavBar -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full z-40 flex-col pt-8 pb-6 w-64 bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/10 shadow-2xl shadow-surface-container-lowest/40 transition-all duration-300">
+<!-- Brand Header -->
+<div class="px-6 mb-12 flex flex-col items-start gap-2">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-white/20 mb-2 shadow-lg shadow-primary/10">
+<img alt="Agency Crest" class="w-full h-full object-cover" data-alt="A meticulously designed, high-resolution vector emblem representing the Federal Police Intelligence Division. The crest features a sleek, modern metallic eagle superimposed on a glowing cyan data grid, symbolizing traditional authority merged with advanced digital surveillance. Set against a pure black background with sharp, luminous blue edge lighting, emphasizing absolute security and elite technological capability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpSwNO2Ku7enPIJCKNbcrRa-j42Rj9nEtprhFC4U0GaX348fB7Yzb9hB7a_M_Xh-kj5L_MF9Ju28_wp10Res2P-5dEsRHWRtYE-BjffOGM4ZPgz-kjqBOTtZRFO4r1Dkex_QR85dbFpufjsJ4qEbBCPaKYpdk_aHU02OU3QhA4Sx2hQWFGjUIivWZsSBFT6NNT-JqLtwpJAJ6qnGbEYnrX07LQnS3z3tM3Oyp9jiAypBHqe2DVQpkD6w"/>
+</div>
+<h1 class="font-title-md text-title-md text-primary font-semibold tracking-tight">Federal Police</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-80">Intelligence Division</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 w-full">
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">psychology</span>
+<span class="font-body-md text-body-md">Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">search</span>
+<span class="font-body-md text-body-md">Search</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">folder_open</span>
+<span class="font-body-md text-body-md">Case Files</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">insights</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">map</span>
+<span class="font-body-md text-body-md">Heatmap</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] opacity-70 group-hover:opacity-100 transition-opacity">description</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<!-- Active State -->
+<div class="mt-auto mb-4">
+<a class="flex items-center gap-3 px-6 py-3 bg-primary/10 text-primary border-r-4 border-primary shadow-[inset_0_0_20px_rgba(182,196,255,0.05)] transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-md text-body-md font-medium">Settings</span>
+</a>
+</div>
+</div>
+<!-- User Profile Quick View -->
+<div class="px-6 pt-4 border-t border-white/5 mt-auto flex items-center gap-3 cursor-pointer hover:bg-white/5 p-2 rounded-lg mx-2 transition-colors">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary text-[18px]">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-mono-data text-mono-data text-on-surface">ID: OP-7734</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">Lvl 4 Clearance</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-64 pt-20 md:pt-0 h-screen overflow-y-auto bg-background relative z-0">
+<!-- Ambient Background Glow -->
+<div class="fixed top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10 translate-x-1/3 -translate-y-1/3"></div>
+<div class="fixed bottom-0 left-64 w-[600px] h-[600px] bg-tertiary-container/10 rounded-full blur-[100px] pointer-events-none -z-10 -translate-x-1/4 translate-y-1/4"></div>
+<div class="max-w-6xl mx-auto px-6 md:px-12 py-8 md:py-12">
+<!-- Page Header -->
+<div class="mb-10 flex flex-col gap-2 border-b border-white/5 pb-6">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">System Configuration</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your intelligence dashboard preferences, security protocols, and operational parameters.</p>
+</div>
+<!-- Settings Grid (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Navigation/Categories -->
+<div class="lg:col-span-3 space-y-2 relative">
+<!-- Sticky nav container -->
+<div class="sticky top-12 flex flex-col gap-1">
+<button class="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container border border-outline-variant text-primary font-medium shadow-sm transition-all text-left">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span class="font-body-md text-body-md">User Profile</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all text-left border border-transparent">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+<span class="font-body-md text-body-md">Notifications</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all text-left border border-transparent">
+<span class="material-symbols-outlined text-[20px]">shield_person</span>
+<span class="font-body-md text-body-md">Security &amp; Access</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all text-left border border-transparent">
+<span class="material-symbols-outlined text-[20px]">api</span>
+<span class="font-body-md text-body-md">API Integration</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Forms & Content -->
+<div class="lg:col-span-9 space-y-8">
+<!-- Section: Profile Configuration -->
+<section class="glass-panel rounded-xl p-8 shadow-lg shadow-black/20">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/5">
+<span class="material-symbols-outlined text-primary text-[24px]">manage_accounts</span>
+<h3 class="font-title-md text-title-md text-on-surface">Profile Configuration</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-5">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 ml-1">Operative Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Enter full name" type="text" value="Director A. Sharma"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 ml-1">Service Number / ID</label>
+<input class="w-full bg-surface-container-lowest/50 border border-outline-variant/50 rounded-lg px-4 py-3 text-on-surface-variant font-mono-data opacity-70 cursor-not-allowed" disabled="" type="text" value="KSP-INT-8902"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 ml-1">Department</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" type="text" value="Cyber Intelligence Cell"/>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center p-6 border-2 border-dashed border-outline-variant/30 rounded-xl bg-surface-container-low/30 group hover:border-primary/50 transition-colors">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-surface-variant relative shadow-inner">
+<img alt="Profile Picture" class="w-full h-full object-cover" data-alt="A highly professional, dark-mode style portrait silhouette or placeholder for an intelligence operative. The placeholder features a sleek, abstract geometric human form composed of fine, glowing blue mesh lines against a pitch-black background. It evokes a sense of high-tech security, anonymity, and institutional authority, illuminated by a soft overhead spotlight that casts dramatic, minimalist shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACGIUNbUUqjaSQGlUM89VMkxGx2KgNYHUgPpzuWzb0UVjQKQowYS7cerzIiQnxC87ZLM3KhQ-myMsMnTPA5SZB_DWd4Pt_LE3WLLcu25d0uaxbMg919yFEMwXllBrs7vQgm6ZxpAaYSMO9Sjn5tKDlDtQeFSaAvSR5TslX1CMJI3FK01m0Zrzn5jk-dJQ5UdOCiQz76NtR8Q4t495dh99wR_TGmCwqdQALfk4d0alG7a0Tskt3QppvBg"/>
+<div class="absolute inset-0 bg-background/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer backdrop-blur-sm">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<button class="px-4 py-2 bg-surface-container border border-outline-variant text-on-surface rounded-lg font-mono-data text-mono-data hover:bg-white/5 transition-colors">Update Credentials Image</button>
+</div>
+</div>
+</section>
+<!-- Section: System Preferences -->
+<section class="glass-panel rounded-xl p-8 shadow-lg shadow-black/20">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/5">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+<h3 class="font-title-md text-title-md text-on-surface">System Preferences</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+<!-- Language Dropdown -->
+<div class="md:col-span-2 max-w-md mb-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 ml-1">Interface Language</label>
+<div class="relative">
+<select class="appearance-none w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all pr-10">
+<option selected="" value="en">English (Global Standard)</option>
+<option value="kn">Kannada (Local Region)</option>
+<option value="hi">Hindi (National)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Toggles -->
+<div class="flex items-center justify-between py-2 border-b border-white/5">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Critical Threat Alerts</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant text-[11px] opacity-80">Push notifications for Tier-1 events</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-surface border-4 appearance-none cursor-pointer border-transparent z-10 transition-transform duration-300 ease-in-out" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-300" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-white/5 md:border-b-0">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Automated Analysis</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant text-[11px] opacity-80">Background LLM processing on new files</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-surface border-4 appearance-none cursor-pointer border-transparent z-10 transition-transform duration-300 ease-in-out" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-300" for="toggle2"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Location Tracking</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant text-[11px] opacity-80">Device GPS telemetry logging</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-outline border-4 appearance-none cursor-pointer border-transparent z-10 transition-transform duration-300 ease-in-out" id="toggle3" name="toggle3" style="left:0; border-color: transparent;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-highest cursor-pointer transition-colors duration-300" for="toggle3"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Dark Web Scrape</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant text-[11px] opacity-80">Include Tor nodes in global search</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-on-surface border-4 appearance-none cursor-pointer border-transparent z-10 transition-transform duration-300 ease-in-out" id="toggle4" name="toggle4" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer transition-colors duration-300" for="toggle4"></label>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Role Management (Bento Card full width) -->
+<section class="glass-panel rounded-xl p-0 overflow-hidden shadow-lg shadow-black/20">
+<div class="p-8 pb-4 border-b border-white/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[24px]">admin_panel_settings</span>
+<h3 class="font-title-md text-title-md text-on-surface">Delegated Authority</h3>
+</div>
+<button class="px-4 py-2 bg-primary/10 text-primary border border-primary/30 rounded-lg font-mono-data text-mono-data hover:bg-primary/20 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                Add Personnel
+                            </button>
+</div>
+<!-- Table Structure -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 border-b border-white/10">
+<th class="py-4 px-8 font-label-caps text-label-caps text-on-surface-variant font-medium">Officer Identity</th>
+<th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-medium">Role Level</th>
+<th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-medium">Last Access</th>
+<th class="py-4 px-6 font-label-caps text-label-caps text-on-surface-variant font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+<td class="py-4 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/50 flex items-center justify-center border border-tertiary/20 text-tertiary font-bold text-xs">RJ</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Rajiv Jha</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant opacity-70">ID: KSP-441</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container/50 text-secondary text-xs border border-secondary/20">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div> Field Analyst
+                                            </span>
+</td>
+<td class="py-4 px-6 font-mono-data text-mono-data text-on-surface-variant">Today, 08:42</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 ml-2">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+<td class="py-4 px-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/50 flex items-center justify-center border border-tertiary/20 text-tertiary font-bold text-xs">NK</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Nadia Khan</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant opacity-70">ID: KSP-892</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary-container/30 text-primary-fixed text-xs border border-primary/30">
+<div class="w-1.5 h-1.5 rounded-full bg-primary-fixed shadow-[0_0_8px_#b6c4ff]"></div> Supervisor
+                                            </span>
+</td>
+<td class="py-4 px-6 font-mono-data text-mono-data text-on-surface-variant">Yesterday, 18:15</td>
+<td class="py-4 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 ml-2">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Save Action Area -->
+<div class="flex justify-end gap-4 pt-6 pb-20">
+<button class="px-6 py-3 rounded-lg border border-outline-variant text-on-surface-variant font-body-md hover:bg-surface-container transition-colors">Discard Changes</button>
+<button class="px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-title-md text-[16px] font-semibold hover:bg-primary hover:text-on-primary transition-colors shadow-[0_0_15px_rgba(182,196,255,0.15)]">Save Configuration</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Checkbox logic handler for absolute positioning custom styling
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                if(e.target.checked) {
+                    e.target.style.left = 'auto';
+                    e.target.style.right = '0';
+                    e.target.style.borderColor = '#b6c4ff';
+                } else {
+                    e.target.style.right = 'auto';
+                    e.target.style.left = '0';
+                    e.target.style.borderColor = 'transparent';
+                }
+            });
+            // Init state
+            if(!checkbox.checked) {
+                checkbox.style.left = '0';
+                checkbox.style.borderColor = 'transparent';
+            }
+        });
+    </script>
+</body></html>

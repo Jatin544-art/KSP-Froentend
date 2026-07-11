@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reports Generation - Crime Intelligence Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#d3e4fe",
+                        "primary": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-primary": "#4059aa",
+                        "tertiary-container": "#00455f",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-low": "#0b1c30",
+                        "background": "#031427",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#2eb7f2",
+                        "on-secondary-fixed": "#0d1c32",
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-tint": "#b6c4ff",
+                        "surface-variant": "#26364a",
+                        "secondary": "#b9c7e4",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#00164e",
+                        "surface-dim": "#031427",
+                        "secondary-container": "#3c4962",
+                        "on-surface": "#d3e4fe",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary-container": "#90a8ff",
+                        "on-surface-variant": "#c5c5d3",
+                        "tertiary-fixed": "#c4e7ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#abb9d6",
+                        "primary-container": "#1e3a8a",
+                        "surface-container-lowest": "#000f21",
+                        "outline": "#8f909d",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#26364a",
+                        "on-primary": "#05297a",
+                        "surface-container": "#102034",
+                        "surface": "#031427",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#d6e3ff",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444651",
+                        "on-tertiary": "#00354a",
+                        "on-secondary": "#233148",
+                        "tertiary": "#7bd0ff",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "surface-bright": "#2a3a4f",
+                        "on-background": "#d3e4fe",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "inverse-on-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Geist"],
+                        "headline-lg-mobile": ["Inter"],
+                        "mono-data": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { background-color: #031427; color: #d3e4fe; }
+        .glass-card {
+            background: rgba(11, 28, 48, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+        }
+        .glass-input {
+            background: rgba(3, 20, 39, 0.6);
+            border: 1px solid rgba(143, 144, 157, 0.3);
+            color: #d3e4fe;
+        }
+        .glass-input:focus {
+            outline: none;
+            border-color: #b6c4ff;
+            box-shadow: 0 0 0 1px #b6c4ff;
+        }
+        .glass-button-primary {
+            background-color: #1e3a8a;
+            color: #dce1ff;
+            transition: all 0.2s ease;
+        }
+        .glass-button-primary:hover {
+            background-color: #264191;
+            box-shadow: 0 0 15px rgba(182, 196, 255, 0.2);
+        }
+        .glass-button-ghost {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #b6c4ff;
+            transition: all 0.2s ease;
+        }
+        .glass-button-ghost:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #b6c4ff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface bg-background min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full z-40 flex flex-col pt-20 pb-6 w-60 bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/10 shadow-2xl shadow-surface-container-lowest/40 hidden md:flex">
+<div class="px-6 mb-8">
+<h2 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">Federal Police</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Intelligence Division</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto px-2">
+<!-- Dashboard -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- Intelligence -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md text-body-md">Intelligence</span>
+</a>
+<!-- Search -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-md text-body-md">Search</span>
+</a>
+<!-- Case Files -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md text-body-md">Case Files</span>
+</a>
+<!-- Analytics -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<!-- Heatmap -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Heatmap</span>
+</a>
+<!-- Reports (Active) -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-4 border-primary rounded-l-lg ml-2" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-body-md text-body-md font-semibold">Reports</span>
+</a>
+<!-- Settings -->
+<a class="group cursor-pointer transition-colors duration-200 flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface rounded-lg mx-2 mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center h-16 px-6 gap-4 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-sm md:pl-[264px]">
+<div class="flex items-center gap-4 flex-1">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight">Crime Intelligence Assistant</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined">history</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high ml-2 overflow-hidden border border-white/10">
+<img alt="Chief Inspector Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a senior intelligence officer in a high-tech control room environment, dramatic lighting, dark background, cinematic quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVU_uL0y4tnmK6osuPbxuy7ZdIgKNNEQfGKK4uDLZuNPMBl-s3fNLatLJH60Lc4YBUbfKjJAn7HFG810XuBMoU9UO1PJiB-oGDvsjgWgahzAuBNmHX4plO0ZSAnLCm9aoNGl0HUL6UgxOfRkf4YR1wLI82-2EqpQYLdZEbDLW30iZcnMzKXKlQEI1Zj-M7bo-I2dLbdr2h7MYyzH7V6QfR350rQ6YB3hofR0jKWwT96or5EMZAGgxsTQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full md:pl-60 pt-16 min-h-screen flex flex-col">
+<div class="p-container-padding flex-1 max-w-7xl mx-auto w-full flex flex-col gap-stack-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Reports Generation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure, generate, and manage intelligence reports.</p>
+</div>
+<button class="glass-button-primary px-4 py-2 rounded-lg flex items-center gap-2 font-body-md text-body-md font-semibold">
+<span class="material-symbols-outlined">add</span>
+                    New Custom Template
+                </button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Report Types & Config -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Report Types Grid -->
+<section>
+<h3 class="font-title-md text-title-md font-semibold text-primary mb-stack-md">Standard Report Templates</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Template 1 -->
+<div class="glass-card rounded-xl p-5 cursor-pointer hover:bg-white/5 transition-all border border-primary/30 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="p-3 bg-primary-container/50 rounded-lg text-primary">
+<span class="material-symbols-outlined">today</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Daily Briefing</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Summary of past 24h incidents, arrests, and active alerts.</p>
+</div>
+</div>
+</div>
+<!-- Template 2 -->
+<div class="glass-card rounded-xl p-5 cursor-pointer hover:bg-white/5 transition-all group">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">bar_chart</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Weekly Crime Stats</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Aggregated statistics with YoY comparisons and trend lines.</p>
+</div>
+</div>
+</div>
+<!-- Template 3 -->
+<div class="glass-card rounded-xl p-5 cursor-pointer hover:bg-white/5 transition-all group">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">location_city</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Monthly District Audit</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Comprehensive breakdown by precinct and demographic impact.</p>
+</div>
+</div>
+</div>
+<!-- Template 4 -->
+<div class="glass-card rounded-xl p-5 cursor-pointer hover:bg-white/5 transition-all group">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-surface-container-high rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">troubleshoot</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface">Incident Analysis</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Deep dive into specific case types or geographic hotspots.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Configuration Panel -->
+<section class="glass-card rounded-xl p-6 mt-4">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+<span class="material-symbols-outlined text-primary">tune</span>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Report Configuration: Daily Briefing</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Date Range</label>
+<select class="glass-input w-full rounded-lg px-3 py-2 text-body-md font-body-md appearance-none">
+<option>Last 24 Hours</option>
+<option>Last 48 Hours</option>
+<option>Custom Range...</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Jurisdiction</label>
+<select class="glass-input w-full rounded-lg px-3 py-2 text-body-md font-body-md appearance-none">
+<option>All Districts</option>
+<option>Central Command</option>
+<option>North Precinct</option>
+<option>South Precinct</option>
+</select>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant">Data Inclusion</label>
+<div class="flex flex-wrap gap-4 mt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline-variant bg-surface text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Incident Narratives</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline-variant bg-surface text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Arrest Logs</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded border-outline-variant bg-surface text-primary focus:ring-primary focus:ring-offset-background" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Officer Deployments</span>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end gap-3 pt-6 border-t border-white/10">
+<button class="glass-button-ghost px-4 py-2 rounded-lg font-body-md text-body-md font-medium">Save as Preset</button>
+<button class="glass-button-primary px-6 py-2 rounded-lg font-body-md text-body-md font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Generate Report
+                            </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Recent Reports -->
+<div class="lg:col-span-4">
+<section class="glass-card rounded-xl h-full flex flex-col overflow-hidden">
+<div class="p-5 border-b border-white/10 flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">Recent Reports</h3>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-2">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-3 border-b border-white/5">Name</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-3 border-b border-white/5">Status</th>
+<th class="font-label-caps text-label-caps text-on-surface-variant p-3 border-b border-white/5 text-right">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover:bg-white/5 border-b border-white/5 group transition-colors">
+<td class="p-3">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate w-32">Daily Briefing_0412</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 text-[11px]">10 mins ago</p>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono-data text-mono-data text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+                                            </span>
+</td>
+<td class="p-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 border-b border-white/5 group transition-colors">
+<td class="p-3">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate w-32">Weekly Stats_W14</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 text-[11px]">2 hrs ago</p>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono-data text-mono-data text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+                                            </span>
+</td>
+<td class="p-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 border-b border-white/5 group transition-colors">
+<td class="p-3">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate w-32">Dist_Audit_March</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 text-[11px]">1 day ago</p>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono-data text-mono-data text-[11px]">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Ready
+                                            </span>
+</td>
+<td class="p-3 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1 opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 group transition-colors">
+<td class="p-3">
+<p class="font-body-md text-body-md text-on-surface font-medium truncate w-32">Incident_9921_Full</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1 text-[11px]">Processing...</p>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-primary/10 text-primary font-mono-data text-mono-data text-[11px] animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Running
+                                            </span>
+</td>
+<td class="p-3 text-right">
+<button class="text-on-surface-variant opacity-50 cursor-not-allowed p-1">
+<span class="material-symbols-outlined text-[20px]">hourglass_empty</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="mt-4 text-center pb-2">
+<button class="text-primary hover:text-primary-fixed font-body-md text-body-md text-[13px] font-medium transition-colors">View All Archive</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

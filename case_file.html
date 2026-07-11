@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case File FIR #2024-8842 - Intelligence Division</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#d3e4fe",
+                        "primary": "#b6c4ff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "inverse-primary": "#4059aa",
+                        "tertiary-container": "#00455f",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-low": "#0b1c30",
+                        "background": "#031427",
+                        "surface-container-high": "#1b2b3f",
+                        "on-tertiary-container": "#2eb7f2",
+                        "on-secondary-fixed": "#0d1c32",
+                        "on-tertiary-fixed": "#001e2c",
+                        "surface-tint": "#b6c4ff",
+                        "surface-variant": "#26364a",
+                        "secondary": "#b9c7e4",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#00164e",
+                        "surface-dim": "#031427",
+                        "secondary-container": "#3c4962",
+                        "on-surface": "#d3e4fe",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-primary-container": "#90a8ff",
+                        "on-surface-variant": "#c5c5d3",
+                        "tertiary-fixed": "#c4e7ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#abb9d6",
+                        "primary-container": "#1e3a8a",
+                        "surface-container-lowest": "#000f21",
+                        "outline": "#8f909d",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#26364a",
+                        "on-primary": "#05297a",
+                        "surface-container": "#102034",
+                        "surface": "#031427",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#d6e3ff",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444651",
+                        "on-tertiary": "#00354a",
+                        "on-secondary": "#233148",
+                        "tertiary": "#7bd0ff",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "surface-bright": "#2a3a4f",
+                        "on-background": "#d3e4fe",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "inverse-on-surface": "#213145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "custom": "12px"
+                    },
+                    "spacing": {
+                        "gutter": "20px",
+                        "stack-sm": "8px",
+                        "container-padding": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Geist"],
+                        "headline-lg-mobile": ["Inter"],
+                        "mono-data": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 24px rgba(2, 6, 23, 0.4);
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden h-screen flex relative">
+<!-- Top Navigation (Mobile Only) -->
+<header class="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center h-16 px-6 gap-4 bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-300 ease-in-out">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary truncate flex-1">Crime Intelligence Assistant</span>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-white/5 p-2 rounded-custom transition-all"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:bg-white/5 p-2 rounded-custom transition-all"><span class="material-symbols-outlined">history</span></button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden border border-white/10">
+<img alt="Chief Inspector Avatar" class="w-full h-full object-cover" data-alt="A small, professional headshot of a police chief inspector in formal uniform, dark background, cinematic lighting, modern intelligence aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV82Fni2dQqUVHohXwmtAImOKT3UO55ADJC1m7XE6XKDm7YF3HaZQBEKZ-Bg05-PlmYH9dRr8TG28XSZ_jqghnCu8-TwIuOuUSClQCfnYVJHgNYO0CKDt3w0ebHkmDYQWldkfW_XwVDWaBubNg7N2BCtM9tfPQrtRe07z9CzHaNn6NUiXxjKiI9pZDdS_FommgHyzT7iVy2Zjim8zu-qfnzewmIJsEDo4o-8UEJEpIqTCfWrpRT03Igw"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Web) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full z-40 flex flex-col pt-8 pb-6 w-[240px] bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/10 shadow-2xl shadow-surface-container-lowest/40">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-10 h-10 rounded-custom bg-surface-variant border border-white/10 overflow-hidden flex-shrink-0">
+<img alt="Agency Crest" class="w-full h-full object-cover" data-alt="A sleek, modern crest or emblem for a federal police agency, metallic silver and dark navy tones, highly detailed, professional vector style rendered in 3D." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAjsmgJLl9woAg8S0wy3Dha1eHhf75lX8MW6mQRHVHL2ndv1zOg9ZwVpEdUdV-dJAO-1YcY-YzfsMBESW_gnPp7-PgvzQeMGiuBvLFNL5eo_HRLIEF4h5FbtvumlDLC5GhTboyHKqWHWM6wKQkZlUgttXrzWzQc5RCMMTeS4V1MsPwN3Cqrtfxrd65gSLYOwX-prJWYBiwI-6tLLZBVehh10er9EpQZUWU7NTaar6xTRaQbTBEIZfg5A"/>
+</div>
+<div>
+<h1 class="font-title-md text-title-md text-primary leading-tight">Federal Police</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Intelligence Division</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md">Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-body-md">Search</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-l-4 border-primary rounded-r-custom group cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-body-md font-semibold">Case Files</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-body-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md">Heatmap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant rounded-custom group cursor-pointer transition-colors duration-200 hover:bg-white/5 hover:text-on-surface mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 md:ml-[240px] pt-16 md:pt-0 h-full overflow-y-auto relative bg-background/50">
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 pointer-events-none opacity-5 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/30 via-background to-background"></div>
+<div class="max-w-[1600px] mx-auto p-container-padding space-y-stack-lg relative z-10">
+<!-- Case Header & Actions -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-stack-md pt-stack-md">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error/10 border border-error/20 text-error font-mono-data text-mono-data">
+<span class="w-2 h-2 rounded-full bg-error pulse-dot"></span>
+                            ACTIVE / CRITICAL
+                        </span>
+<span class="text-on-surface-variant font-body-md text-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Internal Use Only
+                        </span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">FIR #2024-8842</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Aggravated Assault • Sector 4, Downtown • Oct 24, 2024</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="glass-panel px-4 py-2.5 rounded-custom font-body-md text-on-surface hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/10">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Download PDF
+                    </button>
+<button class="glass-panel px-4 py-2.5 rounded-custom font-body-md text-on-surface hover:bg-white/10 transition-colors flex items-center gap-2 border border-white/10">
+<span class="material-symbols-outlined text-[20px]">share</span>
+                        Share Case
+                    </button>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-custom font-body-md font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        Generate AI Summary
+                    </button>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left Column (Profiles & Summary) -->
+<div class="xl:col-span-8 space-y-gutter">
+<!-- AI Summary -->
+<section class="glass-panel rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">psychology</span>
+</div>
+<h3 class="font-title-md text-title-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">summarize</span>
+                            AI Case Brief
+                        </h3>
+<div class="space-y-4 font-body-lg text-body-lg text-on-surface/90 leading-relaxed">
+<p>At approximately 23:14 on Oct 24, units responded to a reported altercation outside the 'Neon Lights' establishment in Sector 4. Preliminary analysis of dispatch logs and street-level surveillance indicates a targeted aggravated assault involving three unidentified assailants and one male victim.</p>
+<p>The victim sustained blunt force trauma and lacerations, currently stable at City General. Assailants fled northbound in a dark-colored, late-model sedan (partial plates recovered: JD-9**). Weapon suspected: blunt instrument, possibly a telescoping baton, based on wound patterns.</p>
+</div>
+<div class="mt-6 flex gap-2">
+<span class="px-2 py-1 bg-surface-variant rounded text-mono-data font-mono-data text-on-surface-variant border border-white/5">Tags:</span>
+<span class="px-2 py-1 bg-primary/10 rounded text-mono-data font-mono-data text-primary border border-primary/20">#Assault</span>
+<span class="px-2 py-1 bg-primary/10 rounded text-mono-data font-mono-data text-primary border border-primary/20">#Sector4</span>
+<span class="px-2 py-1 bg-error/10 rounded text-mono-data font-mono-data text-error border border-error/20">#Weapons</span>
+</div>
+</section>
+<!-- Profiles Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Victim Profile -->
+<div class="glass-panel rounded-xl p-6 border-t-4 border-t-tertiary">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-label-caps text-label-caps text-tertiary uppercase tracking-wider">Victim Profile</h4>
+<span class="material-symbols-outlined text-tertiary/50">person</span>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 rounded-full bg-surface-variant overflow-hidden border-2 border-tertiary/30">
+<img alt="Victim Photo" class="w-full h-full object-cover" data-alt="A standard DMV style photograph of a middle aged male, neutral expression, plain grey background, slightly desaturated, realistic lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_p1CkG3bnTtCcb54um4O92SAuR5FiiVW2jA-HLxMR8rk88zsvCL7Q7IXDY1-PaxlKfloVkYbrho9WTgGWZhvw5p5W42RiQxLd6KS1cd-NTQO9VQHwyzjQ05zLyCTwchwgtnvdBYdLbt6jDxeDxKTWILsfYWR-lq4yLg6tnamDhrr7prDjT_1KLP_sLliawqmGVbFQLfFn2vz_HFfwecVngIcVVXKeIt-LEwLzXu8jbBA-kWa1Jzlt6g"/>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Marcus Vance</div>
+<div class="font-body-md text-on-surface-variant">DOB: 12/04/1982 (42 Yrs)</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between border-b border-white/5 pb-2">
+<span class="text-on-surface-variant font-body-md">Status</span>
+<span class="text-on-surface font-body-md font-medium">Stable (Hospitalized)</span>
+</div>
+<div class="flex justify-between border-b border-white/5 pb-2">
+<span class="text-on-surface-variant font-body-md">Prior Record</span>
+<span class="text-on-surface font-body-md font-medium">None / Clean</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-body-md">Contact</span>
+<span class="text-on-surface font-body-md font-medium">Redacted for privacy</span>
+</div>
+</div>
+</div>
+<!-- Suspect Info -->
+<div class="glass-panel rounded-xl p-6 border-t-4 border-t-error">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-label-caps text-label-caps text-error uppercase tracking-wider">Suspect Intelligence</h4>
+<span class="material-symbols-outlined text-error/50">group</span>
+</div>
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center border-2 border-error/30 border-dashed">
+<span class="material-symbols-outlined text-error/50 text-3xl">help</span>
+</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Unknown x3</div>
+<div class="font-body-md text-on-surface-variant">Pending Identification</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between border-b border-white/5 pb-2">
+<span class="text-on-surface-variant font-body-md">Vehicle</span>
+<span class="text-on-surface font-body-md font-medium">Dark Sedan (JD-9**)</span>
+</div>
+<div class="flex justify-between border-b border-white/5 pb-2">
+<span class="text-on-surface-variant font-body-md">Build</span>
+<span class="text-on-surface font-body-md font-medium">Avg/Athletic (Est)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant font-body-md">Risk Level</span>
+<span class="text-error font-body-md font-semibold">High / Armed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Evidence Gallery -->
+<section class="glass-panel rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">folder_special</span>
+                                Evidence Gallery
+                            </h3>
+<button class="text-primary font-body-md hover:underline flex items-center gap-1">
+                                View All (12) <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Ev 1 -->
+<div class="group relative rounded-lg overflow-hidden border border-white/10 aspect-square cursor-pointer">
+<img alt="CCTV Footage" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Grainy, high-contrast black and white CCTV security camera footage still showing a blurry dark sedan driving away down a wet city street at night." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRvxZakrAFmzq8HtZfdAB-1UFr9WA4b5T-w9qciZOFDMY82B9Gjefz6rOibMWVDlZFjArfhMmAvVLPToohRgp4t9FlQrt-qi9-13v5p25NUiWOMkPgbwc3sCdPbx_h_jsLwR4ql5zmYp7BvV--WytQAAi_pBz9MzKHpYRhVkQ_YHcA6HXe7vB1McifHzzPtrvA6fggJseCfE8_JtLh0rHHYKBST156yLKcdDRDoBRjE6HLQDfFPI0GEw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex flex-col justify-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-mono-data text-[11px] text-primary">EV-01: CCTV Still</span>
+</div>
+<div class="absolute top-2 right-2 bg-background/80 backdrop-blur rounded p-1">
+<span class="material-symbols-outlined text-white text-[16px]">videocam</span>
+</div>
+</div>
+<!-- Ev 2 -->
+<div class="group relative rounded-lg overflow-hidden border border-white/10 aspect-square cursor-pointer">
+<img alt="Weapon Recovered" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A stark, clinical photograph of a metallic telescoping baton resting on an asphalt surface, illuminated by a harsh evidence flashlight, surrounded by yellow crime scene markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDerYnWax9l7Kcl2Vu-PZDaskb-1Nt0qxyCqk2Sh8KBCUejAuZx4snRSy3_Hk-81frItxQLTqrKD6wafs19nkSRPnF9aptbrIDNc2vndTcF3o3-r2tlydO5lqofqHE8CdHaQ4_D3vhVpoDQJ4fz5AVTQIPTbOmZD9PojreuGgeumaKEnABSbjDJKi4afvI4W7Rmddw1PfZrILZKULOAK0G2hz_aaQRGy0_EglGMsxv8rtcLeiCXl2QlLw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex flex-col justify-end p-3 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="font-mono-data text-[11px] text-primary">EV-02: Weapon</span>
+</div>
+<div class="absolute top-2 right-2 bg-background/80 backdrop-blur rounded p-1">
+<span class="material-symbols-outlined text-white text-[16px]">image</span>
+</div>
+</div>
+<!-- Ev 3 -->
+<div class="group relative rounded-lg overflow-hidden border border-white/10 aspect-square bg-surface-variant flex items-center justify-center cursor-pointer hover:bg-surface-bright transition-colors">
+<div class="text-center p-2">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-1">description</span>
+<div class="font-mono-data text-[11px] text-on-surface">Witness_Stmt_01.pdf</div>
+</div>
+</div>
+<!-- Ev 4 -->
+<div class="group relative rounded-lg overflow-hidden border border-white/10 aspect-square bg-surface-variant flex items-center justify-center cursor-pointer hover:bg-surface-bright transition-colors">
+<div class="text-center p-2">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-1">audio_file</span>
+<div class="font-mono-data text-[11px] text-on-surface">Dispatch_Log.wav</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Timeline) -->
+<div class="xl:col-span-4">
+<section class="glass-panel rounded-xl p-6 h-full border-l-4 border-l-primary/50">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">timeline</span>
+                                Activity Timeline
+                            </h3>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="relative pl-6 border-l border-white/10 space-y-8 pb-4">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[30px] bg-background border border-primary text-primary w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(182,196,255,0.5)]">
+<div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+</div>
+<div class="font-mono-data text-[12px] text-primary mb-1">Oct 24, 23:14 (0H)</div>
+<div class="font-body-lg font-semibold text-on-surface">Initial Dispatch Call</div>
+<div class="font-body-md text-on-surface-variant mt-1">Units 4A and 4B dispatched to Sector 4 following anonymous 911 report of assault in progress.</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[30px] bg-surface-variant border border-white/20 text-on-surface-variant w-4 h-4 rounded-full"></div>
+<div class="font-mono-data text-[12px] text-on-surface-variant mb-1">Oct 24, 23:22 (+8m)</div>
+<div class="font-body-lg font-semibold text-on-surface">Units On Scene</div>
+<div class="font-body-md text-on-surface-variant mt-1">Victim located. Assailants had fled. EMS requested immediately. Area cordoned off.</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<div class="absolute -left-[30px] bg-surface-variant border border-white/20 text-on-surface-variant w-4 h-4 rounded-full"></div>
+<div class="font-mono-data text-[12px] text-on-surface-variant mb-1">Oct 25, 00:15 (+1h 1m)</div>
+<div class="font-body-lg font-semibold text-on-surface">Evidence Collected</div>
+<div class="font-body-md text-on-surface-variant mt-1">CSU recovered suspected weapon (baton) from alleyway. Sent for biological trace analysis.</div>
+<div class="mt-2 inline-flex items-center gap-1.5 bg-surface-bright px-2 py-1 rounded text-xs text-on-surface border border-white/5 cursor-pointer hover:bg-white/10">
+<span class="material-symbols-outlined text-[14px]">attachment</span> EV-02_Log
+                                </div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative">
+<div class="absolute -left-[30px] bg-surface-variant border border-white/20 text-on-surface-variant w-4 h-4 rounded-full"></div>
+<div class="font-mono-data text-[12px] text-on-surface-variant mb-1">Oct 25, 08:30 (+9h 16m)</div>
+<div class="font-body-lg font-semibold text-on-surface">CCTV Analyzed</div>
+<div class="font-body-md text-on-surface-variant mt-1">Intelligence desk isolated dark sedan fleeing scene. Partial plate match initiated in system.</div>
+</div>
+<!-- Timeline Item 5 (Pending) -->
+<div class="relative opacity-50">
+<div class="absolute -left-[30px] bg-transparent border border-white/20 border-dashed w-4 h-4 rounded-full"></div>
+<div class="font-mono-data text-[12px] text-on-surface-variant mb-1">Pending</div>
+<div class="font-body-lg font-semibold text-on-surface italic">Victim Statement</div>
+<div class="font-body-md text-on-surface-variant mt-1">Awaiting medical clearance to interview victim at City General.</div>
+</div>
+</div>
+<!-- Chat Input (Floating Bottom Right) -->
+<div class="mt-8 pt-4 border-t border-white/10">
+<div class="bg-surface-variant/50 backdrop-blur border border-white/10 rounded-full p-1 flex items-center">
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body-md w-full px-4 placeholder:text-on-surface-variant/50" placeholder="Ask AI about this case..." type="text"/>
+<button class="bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary/90 transition-colors shrink-0">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

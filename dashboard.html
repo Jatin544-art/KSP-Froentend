@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KSP Crime Intelligence Assistant - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#264191",
+                        "outline-variant": "#444651",
+                        "outline": "#8f909d",
+                        "surface-dim": "#031427",
+                        "on-secondary": "#233148",
+                        "on-primary": "#05297a",
+                        "on-primary-container": "#90a8ff",
+                        "primary-fixed": "#dce1ff",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#d3e4fe",
+                        "surface-container-lowest": "#000f21",
+                        "on-surface-variant": "#c5c5d3",
+                        "on-secondary-fixed": "#0d1c32",
+                        "tertiary-container": "#00455f",
+                        "surface-container-highest": "#26364a",
+                        "primary": "#b6c4ff",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#213145",
+                        "surface-bright": "#2a3a4f",
+                        "on-surface": "#d3e4fe",
+                        "secondary": "#b9c7e4",
+                        "surface-variant": "#26364a",
+                        "on-tertiary": "#00354a",
+                        "on-secondary-fixed-variant": "#39475f",
+                        "background": "#031427",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-fixed": "#00164e",
+                        "surface-container-high": "#1b2b3f",
+                        "surface-container": "#102034",
+                        "tertiary": "#7bd0ff",
+                        "on-tertiary-container": "#2eb7f2",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#0b1c30",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-secondary-container": "#abb9d6",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-tint": "#b6c4ff",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "secondary-container": "#3c4962",
+                        "surface": "#031427",
+                        "secondary-fixed": "#d6e3ff",
+                        "on-background": "#d3e4fe",
+                        "inverse-primary": "#4059aa",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "20px",
+                        "unit": "4px",
+                        "container-padding": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "mono-data": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(16, 32, 52, 0.5); /* surface-container with opacity */
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<nav class="h-screen w-[240px] fixed left-0 top-0 bg-background/80 backdrop-blur-xl border-r border-white/10 shadow-2xl shadow-surface-dim/50 flex flex-col h-full py-stack-lg z-50">
+<!-- Header -->
+<div class="px-container-padding mb-stack-lg flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<img alt="KSP Logo" class="w-full h-full object-cover rounded-full mix-blend-screen" data-alt="A highly detailed, professional logo for a high-tech law enforcement intelligence unit. The logo features a sleek, metallic shield motif in deep navy and vibrant silver, accented with subtle glowing cyan data streams. Set against a dark, minimalist background to emphasize a modern, secure, and authoritative law enforcement aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD3K-f55dvAZUkrWMEHcZKe_Rulg3059TzulbQAE9n5CQ_jygGaSgmdULfkoZOccjyjfCug2Pe6chiaSjp_NB3uRti8hwMuWOtuKKIvindc20DiK7lTido3DaF3Obj03K2kGpfOMPy7SkCTyXJEZ-IskPk6_CGXfpL0YsILFaQIW8eROQXqBe_Fx8A6uReoxfP154JoHb2RZnIrgdw9JiPHMa4UMnxhcoX3vStkUo4qJmKiSg-pC_6Bw"/>
+</div>
+<div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight" style="font-size: 1.25rem; line-height: 1.5rem;">KSP Intelligence</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Unit 01 - Analyst</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<ul class="flex flex-col gap-unit px-unit flex-1">
+<!-- Active Tab -->
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-primary bg-primary-container/20 border-r-4 border-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Dashboard</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Intelligence</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Search</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">folder_managed</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Case Files</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Heatmap</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-title-md text-title-md" style="font-size: 0.875rem; line-height: 1.25rem;">Settings</span>
+</a>
+</li>
+</ul>
+<!-- CTA & Footer -->
+<div class="px-container-padding mt-auto flex flex-col gap-stack-md">
+<button class="w-full bg-primary text-on-primary font-title-md text-title-md rounded-lg py-3 hover:bg-primary/90 transition-colors active:scale-95 flex items-center justify-center gap-2" style="font-size: 0.875rem; line-height: 1.25rem;">
+<span class="material-symbols-outlined" style="font-size: 1.25rem;">add</span>
+                New Investigation
+            </button>
+<div class="h-px bg-white/10 w-full my-2"></div>
+<ul class="flex flex-col gap-unit">
+<li>
+<a class="flex items-center gap-stack-md px-4 py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 1.25rem;">lock</span>
+<span class="font-body-md text-body-md">Security</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md px-4 py-2 rounded-lg text-error hover:bg-error/10 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-size: 1.25rem;">logout</span>
+<span class="font-body-md text-body-md">Log Out</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[240px] flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 sticky z-40 bg-background/60 backdrop-blur-md border-b border-white/10 shadow-sm flex justify-between items-center h-16 px-container-padding">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface tracking-tight" style="font-size: 1.125rem; line-height: 1.5rem;">Crime Intelligence Assistant</span>
+<!-- Search Bar (on_left logic) -->
+<div class="relative hidden lg:block w-64 ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 1.125rem;">search</span>
+<input class="w-full bg-surface-container/50 border border-white/10 rounded-full py-1.5 pl-9 pr-4 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:bg-surface-container transition-all" placeholder="Query intelligence..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-lg">
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-stack-md">
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors cursor-pointer" href="#" style="font-size: 0.875rem;">Directives</a>
+<a class="text-on-surface-variant font-title-md text-title-md hover:text-primary transition-colors cursor-pointer flex items-center gap-1" href="#" style="font-size: 0.875rem;">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                        Live Feed
+                    </a>
+</nav>
+<div class="h-6 w-px bg-white/10 mx-2 hidden md:block"></div>
+<!-- Trailing Icon Actions -->
+<div class="flex items-center gap-unit">
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<!-- Profile Image -->
+<div class="w-8 h-8 rounded-full border border-white/20 overflow-hidden cursor-pointer ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A sharp, dramatic portrait of a law enforcement intelligence analyst working in a dimly lit, high-tech control room. The subject's face is subtly illuminated by the cool blue and cyan glow of multiple monitors. The overall aesthetic is cinematic, modern, and serious, conveying high security and intense focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOgY6N09jCp6jcrnK7OADkjcBzbB9QnOXc_jMITuNJ-VWnqkkRK2vciB_WKExXHNs_5o1NC8lmd4NIUBu0AbGC45PTDztTubjUgVNv9wyBzYK23lWjudRB-8Y8rNYWJ0kVtvkDbxz3xubjM86JwG-1uCEqNK0uQnS_lcZFREG9qZTFoDPRo1wvbDAuuzIBZdWBC1J5z28xOeLl60BMlYEJTUgn3g5-dRkTQtXP_bDZTEyROTqdKYzXtA"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-container-padding flex flex-col gap-stack-lg bg-grid-pattern relative z-0">
+<!-- Global Ambient Glow -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Stats Row -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-gutter relative z-10">
+<!-- Stat Card 1 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total FIRs</span>
+<span class="material-symbols-outlined text-primary" style="font-size: 1.25rem;">description</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tighter">14,208</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Cases</span>
+<span class="material-symbols-outlined text-tertiary" style="font-size: 1.25rem;">local_police</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tighter">3,492</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Pending Invest.</span>
+<span class="material-symbols-outlined text-error" style="font-size: 1.25rem;">pending_actions</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tighter">1,105</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Solved Cases</span>
+<span class="material-symbols-outlined text-primary-fixed" style="font-size: 1.25rem;">check_circle</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tighter">9,611</div>
+</div>
+<!-- Stat Card 5 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Today's Reports</span>
+<span class="material-symbols-outlined text-tertiary-fixed" style="font-size: 1.25rem;">today</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mt-2 tracking-tighter">84</div>
+</div>
+<!-- Stat Card 6 -->
+<div class="glass-panel rounded-xl p-4 flex flex-col justify-between h-28 hover:bg-surface-container/60 transition-colors border-l-2 border-l-error">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-error">Crime Alerts</span>
+<span class="material-symbols-outlined text-error animate-pulse" style="font-size: 1.25rem;">warning</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-error mt-2 tracking-tighter">12</div>
+</div>
+</div>
+<!-- Complex Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter z-10">
+<!-- Main Canvas (Left 8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-gutter">
+<!-- Large Trend Chart -->
+<div class="glass-panel rounded-xl p-stack-md flex flex-col h-[400px]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-title-md text-title-md text-on-surface">Regional Crime Trend Analysis</h2>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">YTD 2024</span>
+</div>
+</div>
+<div class="flex-1 relative w-full rounded border border-white/5 bg-surface-container-lowest/50 overflow-hidden flex items-end p-4">
+<!-- Abstract Chart Representation -->
+<div class="w-full h-full flex items-end justify-between gap-1 opacity-80">
+<div class="w-full bg-primary/20 rounded-t" style="height: 30%"></div>
+<div class="w-full bg-primary/30 rounded-t" style="height: 45%"></div>
+<div class="w-full bg-primary/40 rounded-t" style="height: 40%"></div>
+<div class="w-full bg-primary/50 rounded-t" style="height: 60%"></div>
+<div class="w-full bg-primary/60 rounded-t" style="height: 55%"></div>
+<div class="w-full bg-primary/70 rounded-t" style="height: 75%"></div>
+<div class="w-full bg-primary/80 rounded-t" style="height: 85%"></div>
+<div class="w-full bg-primary rounded-t relative" style="height: 95%">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_10px_#b6c4ff]"></div>
+</div>
+<div class="w-full bg-primary/70 rounded-t" style="height: 65%"></div>
+<div class="w-full bg-primary/60 rounded-t" style="height: 50%"></div>
+</div>
+<!-- Subtle Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="w-full border-t border-white"></div>
+<div class="w-full border-t border-white"></div>
+<div class="w-full border-t border-white"></div>
+<div class="w-full border-t border-white"></div>
+</div>
+</div>
+</div>
+<!-- Lower Split Charts -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Pie Chart Container -->
+<div class="glass-panel rounded-xl p-stack-md flex flex-col h-[300px]">
+<h2 class="font-title-md text-title-md text-on-surface mb-stack-md">Incident by Category</h2>
+<div class="flex-1 flex items-center justify-center relative">
+<!-- Fake Pie Chart via conic gradient -->
+<div class="w-40 h-40 rounded-full" style="background: conic-gradient(#b6c4ff 0% 40%, #7bd0ff 40% 75%, #3c4962 75% 100%); box-shadow: inset 0 0 20px rgba(0,0,0,0.5);"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center">
+<span class="font-title-md text-title-md text-on-surface">Q3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Heatmap Container -->
+<div class="glass-panel rounded-xl p-stack-md flex flex-col h-[300px]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-title-md text-title-md text-on-surface">Monthly Activity Heatmap</h2>
+<span class="material-symbols-outlined text-on-surface-variant">calendar_month</span>
+</div>
+<div class="flex-1 grid grid-cols-7 grid-rows-5 gap-1">
+<!-- Generating fake heatmap cells -->
+<script>
+                                    for(let i=0; i<35; i++) {
+                                        let opacity = Math.random() * 0.8 + 0.1;
+                                        document.write(`<div class="rounded-sm" style="background-color: rgba(182, 196, 255, ${opacity})"></div>`);
+                                    }
+                                </script>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Panels (Right 4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-gutter">
+<!-- Quick Actions -->
+<div class="glass-panel rounded-xl p-stack-md">
+<h2 class="font-title-md text-title-md text-on-surface mb-stack-md">Quick Actions</h2>
+<div class="flex flex-col gap-unit">
+<button class="w-full bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary font-title-md text-title-md rounded-lg py-3 transition-colors active:scale-95 flex items-center justify-center gap-2" style="font-size: 0.875rem;">
+<span class="material-symbols-outlined" style="font-size: 1.125rem;">add_box</span>
+                                Log New Case
+                            </button>
+<button class="w-full bg-surface-container-highest hover:bg-surface-bright border border-white/5 text-on-surface font-title-md text-title-md rounded-lg py-3 transition-colors active:scale-95 flex items-center justify-center gap-2" style="font-size: 0.875rem;">
+<span class="material-symbols-outlined" style="font-size: 1.125rem;">summarize</span>
+                                Generate Report
+                            </button>
+<button class="w-full bg-surface-container-highest hover:bg-surface-bright border border-white/5 text-on-surface font-title-md text-title-md rounded-lg py-3 transition-colors active:scale-95 flex items-center justify-center gap-2" style="font-size: 0.875rem;">
+<span class="material-symbols-outlined" style="font-size: 1.125rem;">person_search</span>
+                                Suspect Query
+                            </button>
+</div>
+</div>
+<!-- Latest FIRs Feed -->
+<div class="glass-panel rounded-xl p-stack-md flex-1 overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-title-md text-title-md text-on-surface">Latest FIRs</h2>
+<button class="font-label-caps text-label-caps text-primary hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-4 overflow-y-auto pr-2" style="scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;">
+<!-- Feed Item -->
+<div class="flex gap-3">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse shadow-[0_0_8px_#ffb4ab]"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-mono-data text-mono-data text-primary">FIR-24-0891</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">10m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-1 line-clamp-2">Armed robbery reported at Sector 4 jewelry store. Suspects fled in grey sedan.</p>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<!-- Feed Item -->
+<div class="flex gap-3">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-mono-data text-mono-data text-primary">FIR-24-0890</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">45m ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-1 line-clamp-2">Vehicle theft. Silver Honda Civic, License KA-01-ME-1234. Last seen on Ring Road.</p>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<!-- Feed Item -->
+<div class="flex gap-3">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-surface-variant border border-outline"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-mono-data text-mono-data text-primary">FIR-24-0889</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-1 line-clamp-2">Cyber fraud complaint filed. Phishing attempt involving banking credentials.</p>
+</div>
+</div>
+<div class="w-full h-px bg-white/5"></div>
+<!-- Feed Item -->
+<div class="flex gap-3">
+<div class="mt-1">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-mono-data text-mono-data text-primary">FIR-24-0888</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">3h ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-1 line-clamp-2">Assault incident at Downtown pub. Witnesses currently being interviewed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="glass-panel rounded-xl p-stack-md z-10 w-full overflow-hidden">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-title-md text-title-md text-on-surface">Recent Activities Matrix</h2>
+<div class="flex gap-2">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface-variant transition-colors"><span class="material-symbols-outlined" style="font-size: 1.25rem;">filter_list</span></button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-on-surface-variant transition-colors"><span class="material-symbols-outlined" style="font-size: 1.25rem;">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10">
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">ID</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Type</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Location</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-3 px-4 font-mono-data text-mono-data text-primary">ACT-9021</td>
+<td class="py-3 px-4 text-on-surface">Patrol Dispatch</td>
+<td class="py-3 px-4 text-on-surface-variant">North District, Sec 4</td>
+<td class="py-3 px-4"><span class="px-2 py-1 rounded bg-tertiary/10 text-tertiary text-xs border border-tertiary/20">In Progress</span></td>
+<td class="py-3 px-4 text-on-surface-variant font-mono-data">14:32:01</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-3 px-4 font-mono-data text-mono-data text-primary">ACT-9020</td>
+<td class="py-3 px-4 text-on-surface">Evidence Logged</td>
+<td class="py-3 px-4 text-on-surface-variant">Central Forensics</td>
+<td class="py-3 px-4"><span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs border border-primary/20">Completed</span></td>
+<td class="py-3 px-4 text-on-surface-variant font-mono-data">13:15:44</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-3 px-4 font-mono-data text-mono-data text-primary">ACT-9019</td>
+<td class="py-3 px-4 text-on-surface">Warrant Issued</td>
+<td class="py-3 px-4 text-on-surface-variant">City Court HQ</td>
+<td class="py-3 px-4"><span class="px-2 py-1 rounded bg-error/10 text-error text-xs border border-error/20">Critical</span></td>
+<td class="py-3 px-4 text-on-surface-variant font-mono-data">11:05:20</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="py-3 px-4 font-mono-data text-mono-data text-primary">ACT-9018</td>
+<td class="py-3 px-4 text-on-surface">Suspect Interrogation</td>
+<td class="py-3 px-4 text-on-surface-variant">Precinct 09, Room B</td>
+<td class="py-3 px-4"><span class="px-2 py-1 rounded bg-tertiary/10 text-tertiary text-xs border border-tertiary/20">In Progress</span></td>
+<td class="py-3 px-4 text-on-surface-variant font-mono-data">09:45:00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analytics Dashboard - KSP Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Geist:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#39475f",
+                        "tertiary-container": "#00455f",
+                        "on-surface-variant": "#c5c5d3",
+                        "on-primary-container": "#90a8ff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#d3e4fe",
+                        "secondary-fixed-dim": "#b9c7e4",
+                        "outline": "#8f909d",
+                        "background": "#031427",
+                        "on-tertiary-container": "#2eb7f2",
+                        "on-secondary-container": "#abb9d6",
+                        "on-primary-fixed-variant": "#264191",
+                        "secondary-fixed": "#d6e3ff",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-container": "#102034",
+                        "surface-container-low": "#0b1c30",
+                        "secondary": "#b9c7e4",
+                        "on-primary": "#05297a",
+                        "surface-container-highest": "#26364a",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "on-background": "#d3e4fe",
+                        "error-container": "#93000a",
+                        "surface-tint": "#b6c4ff",
+                        "on-tertiary": "#00354a",
+                        "inverse-on-surface": "#213145",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#000f21",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-secondary": "#233148",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface": "#031427",
+                        "primary-fixed": "#dce1ff",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#26364a",
+                        "on-secondary-fixed": "#0d1c32",
+                        "surface-bright": "#2a3a4f",
+                        "on-surface": "#d3e4fe",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary": "#7bd0ff",
+                        "primary": "#b6c4ff",
+                        "surface-container-high": "#1b2b3f",
+                        "surface-dim": "#031427",
+                        "inverse-primary": "#4059aa",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "secondary-container": "#3c4962",
+                        "outline-variant": "#444651",
+                        "primary-container": "#1e3a8a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(16, 32, 52, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            box-shadow: 0 8px 32px 0 rgba(2, 6, 23, 0.4);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #b6c4ff, #7bd0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-surface-container-lowest/90 backdrop-blur-2xl text-primary font-body-md text-body-md fixed left-0 top-0 h-full z-40 flex-col pt-20 pb-6 w-60 border-r border-white/10 shadow-2xl shadow-surface-container-lowest/40 transition-all duration-300 ease-in-out group cursor-pointer">
+<div class="px-6 mb-8">
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold">Federal Police</h1>
+<p class="text-on-surface-variant font-label-caps text-label-caps uppercase mt-1">Intelligence Division</p>
+</div>
+<div class="flex-1 space-y-1 w-full">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">psychology</span>
+<span>Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+<span>Search</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">folder_open</span>
+<span>Case Files</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary border-r-4 border-primary transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-bold">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">map</span>
+<span>Heatmap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">description</span>
+<span>Reports</span>
+</a>
+</div>
+<div class="mt-auto w-full">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-white/5 hover:text-on-surface transition-colors duration-200 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden bg-background/80 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 flex items-center h-16 px-6 gap-4 border-b border-white/10 shadow-sm transition-all duration-300 ease-in-out">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary flex-1">Crime Intelligence Assistant</h1>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-white/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+<img class="w-8 h-8 rounded-full border border-surface-variant object-cover ml-2" data-alt="A highly professional law enforcement avatar portrait. An officer in standard dress uniform viewed from the shoulders up, against a deep navy blue background. The lighting is dramatic and moody, reflecting an advanced intelligence agency atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeX6gnakDQX6b4ohma1MsHWtZVHyXn1cNN4_nHUlFwZpAV3jGHK3qK3lCr5_n0qIHtMC6r2TUVu385Ftkk85nKdCbJl1uhrfz-6uTxAQgUN9KDQOraAZL6B9vB3bGYUFSqSisipFoARF2pkJEsGAd8uoVqu0MHyHrkTeuJb9z4AjzgCr551Fqav2RJz-abRuqthnG9QFVETTjq5DNzSQvr711MuDYLHg2IyVT4oCZp_8-LJnWVe9No8g"/>
+</header>
+<!-- Main Content -->
+<main class="flex-1 ml-0 md:ml-60 pt-16 md:pt-0 min-h-screen">
+<div class="max-w-[1440px] mx-auto p-container-padding flex flex-col gap-stack-lg">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md pt-8 md:pt-12">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface text-gradient">Crime Analytics</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Comprehensive data visualization and threat prediction.</p>
+</div>
+<div class="flex flex-wrap gap-stack-sm items-center glass-card px-4 py-2 rounded-lg">
+<div class="flex items-center gap-2 pr-4 border-r border-white/10">
+<span class="material-symbols-outlined text-outline text-sm">filter_list</span>
+<select class="bg-transparent text-on-surface border-none focus:ring-0 font-body-md text-body-md py-1 pr-8 text-sm">
+<option value="all">All Jurisdictions</option>
+<option value="north">North District</option>
+<option value="south">South District</option>
+</select>
+</div>
+<div class="flex items-center gap-2 pr-4 border-r border-white/10 pl-2">
+<select class="bg-transparent text-on-surface border-none focus:ring-0 font-body-md text-body-md py-1 pr-8 text-sm">
+<option value="all">All Crime Types</option>
+<option value="theft">Theft</option>
+<option value="cyber">Cyber</option>
+<option value="violent">Violent</option>
+</select>
+</div>
+<div class="flex items-center gap-2 pl-2">
+<select class="bg-transparent text-on-surface border-none focus:ring-0 font-body-md text-body-md py-1 pr-8 text-sm">
+<option value="30d">Last 30 Days</option>
+<option value="90d">Last 90 Days</option>
+<option value="1y">YTD</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-gutter">
+<!-- KPI 1 -->
+<div class="col-span-1 md:col-span-3 lg:col-span-3 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Active Threats</p>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">142</h3>
+<p class="font-mono-data text-mono-data text-error mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12% from last week
+                        </p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="col-span-1 md:col-span-3 lg:col-span-3 glass-card rounded-xl p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Clearance Rate</p>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold">68.4%</h3>
+<p class="font-mono-data text-mono-data text-tertiary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +2.1% improvement
+                        </p>
+</div>
+</div>
+<!-- Predictive Model (Span 6) -->
+<div class="col-span-1 md:col-span-6 lg:col-span-6 glass-card rounded-xl p-6 relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Predictive Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Projected vs Historical Incident Volume</p>
+</div>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="h-48 w-full border-b border-l border-white/10 relative">
+<!-- Mock Chart Elements -->
+<div class="absolute bottom-0 left-0 w-full h-[60%] border-t-2 border-primary border-dashed opacity-50"></div>
+<div class="absolute bottom-0 left-0 w-full h-[80%] border-t-2 border-tertiary"></div>
+<!-- Grid Lines -->
+<div class="absolute top-0 left-0 w-full h-full flex flex-col justify-between pointer-events-none">
+<div class="border-b border-white/5 w-full h-1/4"></div>
+<div class="border-b border-white/5 w-full h-1/4"></div>
+<div class="border-b border-white/5 w-full h-1/4"></div>
+</div>
+</div>
+<div class="flex justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant text-xs">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+</div>
+</div>
+<!-- Temporal Heatmap -->
+<div class="col-span-1 md:col-span-6 lg:col-span-8 glass-card rounded-xl p-6">
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Temporal Heatmap</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Incident density by Day and Time</p>
+<div class="w-full aspect-[2/1] bg-surface-container rounded-lg border border-white/5 overflow-hidden flex items-center justify-center">
+<span class="text-on-surface-variant font-mono-data text-mono-data">Heatmap Visualization Canvas</span>
+</div>
+</div>
+<!-- District Performance -->
+<div class="col-span-1 md:col-span-6 lg:col-span-4 glass-card rounded-xl p-6">
+<h3 class="font-title-md text-title-md text-on-surface mb-6">District Performance</h3>
+<div class="space-y-4">
+<!-- District Item -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-body-md text-on-surface">Central District</span>
+<span class="font-mono-data text-mono-data text-primary">85%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- District Item -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-body-md text-on-surface">North Sector</span>
+<span class="font-mono-data text-mono-data text-tertiary">72%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-tertiary h-2 rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<!-- District Item -->
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span class="font-body-md text-body-md text-on-surface">East Ward</span>
+<span class="font-mono-data text-mono-data text-outline">58%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-outline h-2 rounded-full" style="width: 58%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
